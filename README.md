@@ -44,8 +44,8 @@ npx drizzle-kit push
 
 # Seed demo data (optional, requires dev server running)
 npm run dev &
-node seed.mjs
-node seed-more.mjs
+node --env-file=.env.local seed.mjs
+node --env-file=.env.local seed-more.mjs
 
 # Run development server
 npm run dev

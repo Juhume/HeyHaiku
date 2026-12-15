@@ -1,9 +1,15 @@
 import { createClient } from "@libsql/client";
 
+// Credentials come from the environment: node --env-file=.env.local <script>
+const { TURSO_DATABASE_URL, TURSO_AUTH_TOKEN } = process.env;
+if (!TURSO_DATABASE_URL) {
+  console.error("Missing TURSO_DATABASE_URL. Run with: node --env-file=.env.local <script>");
+  process.exit(1);
+}
+
 const turso = createClient({
-  url: "libsql://hey-haiku-juhume.aws-eu-west-1.turso.io",
-  authToken:
-    "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3NzMxNjUzNzEsImlkIjoiMDE5Y2Q4ZTMtZDIwMS03NDVmLWE4NGQtMjMwOWFjNjdlMjhkIiwicmlkIjoiMWI1NmRiNDEtNmFmMC00OWE0LThmNjUtZGRmZWExN2E2NDc5In0.rQb47DQvvOgUQ4-5yiHLHrwfJs2BQ1fdG7vLnFLhKvwjUGMPQYQ3XdOBJQGdOldQVWVggqFOxTIOubfh8lbPCw",
+  url: TURSO_DATABASE_URL,
+  authToken: TURSO_AUTH_TOKEN,
 });
 
 const BASE = "http://localhost:3000";
